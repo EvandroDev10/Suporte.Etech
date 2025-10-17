@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Tech Suporte - Soluções em Tecnologia para Você</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- Reset & Global Styles --- */
+        :root {
+            --primary-blue: #007bff;
+            --secondary-green: #28a745;
+            --dark-bg: #0d1117;
+            --medium-bg: #161b22;
+            --light-text: #f0f6fc;
+            --medium-text: #c9d1d9;
+            --border-color: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--medium-text);
+            margin-bottom: 1rem;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Header --- */
+        .header {
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-text);
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--secondary-green);
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-green);
+        }
+        
+        .whatsapp-button {
+            background-color: var(--secondary-green);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .whatsapp-button:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        .mobile-menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* --- Home: Carousel --- */
+        .carousel {
+            position: relative;
+            height: 100vh;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .carousel-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+        
+        .carousel-content .cta-button {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-content .cta-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* --- Welcome Section --- */
+        #welcome {
+            text-align: center;
+        }
+        #welcome h2 {
+            font-size: 2.5rem;
+        }
+        #welcome p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        .slogan {
+            color: var(--secondary-green);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .areas {
+            margin-top: 1rem;
+            font-style: italic;
+            color: var(--primary-blue);
+        }
+
+        /* --- Services Summary Section --- */
+        #services-summary {
+            background-color: var(--medium-bg);
+        }
+        #services-summary h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-item {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.1);
+        }
+        .service-item i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        .service-item h3 {
+            font-size: 1.3rem;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonial-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: var(--medium-bg);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 50%;
+        }
+        .before-after img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+        .before-after h4 {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .testimonial-text {
+            width: 50%;
+        }
+        .testimonial-text p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        .testimonial-text span {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--secondary-green);
+        }
+        
+        /* --- Final CTA Section --- */
+        #final-cta {
+            text-align: center;
+        }
+        #final-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .final-cta-button {
+            background-color: var(--secondary-green);
+            color: #fff;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .final-cta-button:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* --- Services Page --- */
+        #servicos {
+            background-color: var(--medium-bg);
+        }
+        #servicos h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--light-text);
+        }
+
+        /* --- About Page --- */
+        #sobre {
+            text-align: center;
+        }
+        #sobre h2 {
+             font-size: 2.5rem;
+        }
+        #sobre p {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* --- Contact Page --- */
+        #contato {
+             background-color: var(--medium-bg);
+        }
+        #contato h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        .contact-wrapper {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .contact-form {
+            flex: 2;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        .submit-button {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+        .contact-info {
+            flex: 1;
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        .contact-info i {
+            color: var(--primary-blue);
+        }
+        .contact-info .whatsapp-button {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--medium-bg);
+            color: var(--medium-text);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-socials a {
+            color: var(--medium-text);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .footer-socials a:hover {
+            color: var(--primary-blue);
+        }
+        .footer p {
+            margin-top: 20px;
+        }
+        .footer-links a {
+            color: var(--medium-text);
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .whatsapp-button { display: none; } /* Hide in nav, keep in content */
+            .mobile-menu-icon { display: block; }
+            
+            .header.active .nav-menu {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-bg);
+                padding: 20px 0;
+                text-align: center;
+            }
+            .header.active .nav-menu li {
+                margin: 10px 0;
+            }
+
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .testimonial-container {
+                flex-direction: column;
+            }
+            .before-after, .testimonial-text {
+                width: 100%;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+            .carousel-content .cta-button {
+                padding: 12px 28px;
+                font-size: 1rem;
+            }
+            .final-cta-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+             section {
+                padding: 60px 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#home" class="logo">E-Tech<span>Suporte</span></a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/5511937079346" target="_blank" class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i> (11) 93707-9346
+            </a>
+            <div class="mobile-menu-icon" id="mobile-menu-icon">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="carousel">
+                <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=2042&auto=format&fit=crop');">
+                    <div class="carousel-content">
+                        <h1>Performance Máxima!</h1>
+                        <a href="#servicos" class="cta-button">Otimize Seu Computador Agora</a>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1555618423-64a41335b026?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="carousel-content">
+                        <h1>Seu PC Como Novo!</h1>
+                        <a href="#servicos" class="cta-button">Conheça Nossos Serviços</a>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=1931&auto=format&fit=crop');">
+                    <div class="carousel-content">
+                        <h1>Soluções Rápidas para Sua Tecnologia!</h1>
+                        <a href="#contato" class="cta-button">Fale Conosco</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="welcome" class="container">
+            <h2>Bem-vindo à E-Tech Suporte</h2>
+            <p>
+                <span class="slogan">A solução definitiva para seus problemas de tecnologia, no conforto da sua casa.</span>
+                Somos especialistas em manutenção, otimização e montagem de computadores, oferecendo um serviço rápido, confiável e totalmente personalizado para suas necessidades. 
+                <span class="areas">Atendemos em Carapicuíba, Barueri, Osasco e toda a região da linha Diamante.</span>
+            </p>
+        </section>
+
+        <section id="services-summary">
+            <div class="container">
+                <h2>Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fas fa-desktop"></i>
+                        <h3>Formatação e Instalação</h3>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Upgrades (SSD/RAM)</h3>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-hdd"></i>
+                        <h3>Backup e Recuperação</h3>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>Montagem de PC Gamer</h3>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#servicos" class="carousel-content cta-button" style="background-color: var(--secondary-green);">Ver Todos os Serviços</a>
+                </div>
+            </div>
+        </section>
+        
+       <section id="testimonials" class="container">
+    <div class="testimonial-container">
+        <div class="before-after">
+            <div>
+                <img src="imagens/antes.png" alt="Computador com 4GB de RAM antes do upgrade">
+                <h4>ANTES</h4>
+            </div>
+            <div>
+                <img src="imagens/depois.png" alt="Computador com 12GB de RAM após o upgrade">
+                <h4>DEPOIS</h4>
+            </div>
+        </div>
+        <div class="testimonial-text">
+            <p>"Meu computador travava o tempo todo, era impossível trabalhar. Após o serviço da E-Tech, ele está mais rápido do que quando era novo! O atendimento a domicílio foi um grande diferencial."</p>
+            
+            <span>
+                <a href="https://www.instagram.com/caardoso011/" target="_blank" style="color: inherit; text-decoration: none;">
+                    @caardoso011
+                </a>
+            </span>
+        </div>
+    </div>
+</section>
+        
+        <section id="final-cta">
+            <div class="container">
+                <h2>Pronto para dar um upgrade na sua tecnologia?</h2>
+                <a href="https://wa.me/5511937079346" target="_blank" class="final-cta-button">
+                    <i class="fab fa-whatsapp"></i> Orçamento Gratuito via WhatsApp
+                </a>
+            </div>
+        </section>
+        
+        <section id="servicos">
+            <div class="container">
+                <h2>Catálogo Completo de Serviços</h2>
+                <div class="services-list">
+                    <div class="service-card">
+                        <i class="fas fa-eraser"></i>
+                        <h3>Formatação de Máquina</h3>
+                        <p>Reinstalação completa do sistema operacional para otimização de desempenho e remoção de vírus.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fab fa-windows"></i>
+                        <h3>Instalação de Windows 11 e 10</h3>
+                        <p>Instalação limpa e configuração de sistemas operacionais Windows, com drivers e otimizações.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-file-word"></i>
+                        <h3>Instalação do Pacote Office</h3>
+                        <p>Instalação e ativação legal do Microsoft Office (Word, Excel, PowerPoint, etc.) para garantir suas ferramentas de produtividade.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-memory"></i>
+                        <h3>Troca de HD para SSD e Upgrade de RAM</h3>
+                        <p>Acelere seu computador com a substituição do HD por um SSD e o aumento da memória RAM, garantindo mais velocidade e eficiência.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-save"></i>
+                        <h3>Backup de Arquivos</h3>
+                        <p>Criação de cópias de segurança de seus documentos, fotos e dados importantes para evitar perdas.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-undo"></i>
+                        <h3>Recuperação de Arquivos</h3>
+                        <p>Serviço especializado para recuperar arquivos perdidos ou deletados de discos rígidos, SSDs e outras mídias.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-ghost"></i>
+                        <h3>Montagem de PC Gamer</h3>
+                        <p>Montagem personalizada de computadores gamers, escolhendo os melhores componentes para alta performance e experiência imersiva.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="container">
+            <h2>Sobre a E-Tech Suporte</h2>
+            <p>
+                A E-Tech Suporte nasceu da paixão por tecnologia e do desejo de oferecer um serviço técnico de informática que fosse ao mesmo tempo profissional e acessível. Acreditamos que todos merecem ter seus equipamentos funcionando em sua máxima performance, sem a complicação de ter que se deslocar até uma assistência técnica. Nosso diferencial é o atendimento a domicílio, levando a solução até você com conveniência e segurança. Com foco na qualidade, transparência e satisfação do cliente, estamos prontos para resolver desde os problemas mais simples até os projetos mais complexos, como a montagem do seu PC gamer dos sonhos.
+            </p>
+        </section>
+
+        <section id="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <div class="contact-wrapper">
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Seu Nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Seu E-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="5" placeholder="Sua Mensagem" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Enviar Mensagem</button>
+                    </form>
+                    <div class="contact-info">
+                        <h3>Informações</h3>
+                        <a href="https://wa.me/5511937079346" target="_blank" class="whatsapp-button">
+                            <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                        </a>
+                        <p><i class="fas fa-phone"></i> (11) 93707-9346</p>
+                        <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/etechsupportt?igsh=bm1jdmxldmZ1cGoz" target="_blank" style="color: inherit; text-decoration:none;">@etechsupportt</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/etechsupportt?igsh=bm1jdmxldmZ1cGoz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <p>&copy; 2025 E-Tech Suporte. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const header = document.getElementById('header');
+        
+        mobileMenuIcon.addEventListener('click', () => {
+            header.classList.toggle('active');
+        });
+
+        // --- Carousel Logic ---
+        const slides = document.querySelectorAll('.carousel-slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // 5 seconds
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Auto-play
+        setInterval(nextSlide, slideInterval);
+    </script>
+</body>
+</html>
